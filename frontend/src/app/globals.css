@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (Theme Tokens) ────────────────────────────── */
+:root {
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-card: #161616;
+  --color-border: #2a2a2a;
+  --color-border-hover: #3a3a3a;
+  --color-muted: #6b6b6b;
+  --color-text: #e0e0e0;
+  --color-heading: #ffffff;
+
+  --color-green: #5dcaa5;
+  --color-green-dim: #3a8a6e;
+  --color-orange: #ef9f27;
+  --color-orange-dim: #b37a1e;
+  --color-red: #f0997b;
+  --color-red-dim: #b36e58;
+  --color-blue: #85b7eb;
+  --color-blue-dim: #5a87b3;
+
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --sidebar-width: 260px;
+  --navbar-height: 56px;
+}
+
+/* ── Base Layer ───────────────────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    color: var(--color-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  a {
+    color: var(--color-green);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  a:hover {
+    color: var(--color-heading);
+  }
+
+  /* Remove default focus outlines, add custom ones */
+  :focus-visible {
+    outline: 1px solid var(--color-green);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-green);
+    color: var(--color-bg);
+  }
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-hover);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-bg);
+}
+
+/* ── Component Layer ──────────────────────────────────────────────────── */
+@layer components {
+  /* Terminal-style section headers */
+  .terminal-header {
+    @apply font-mono text-sm text-brutal-muted flex items-center gap-2;
+  }
+
+  .terminal-header::before {
+    content: "~/";
+    @apply text-accent-green;
+  }
+
+  .terminal-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background-color: var(--color-green);
+    animation: cursor-blink 1.2s step-end infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+  }
+
+  /* Brutalist card */
+  .brutal-card {
+    @apply bg-brutal-card border border-brutal-border rounded-brutal p-5;
+    transition: border-color 0.15s ease;
+  }
+
+  .brutal-card:hover {
+    @apply border-brutal-border-hover;
+  }
+
+  /* Section numbering */
+  .section-number {
+    @apply font-mono text-xs text-brutal-muted tracking-widest uppercase;
+  }
+
+  /* Metric display */
+  .metric-value {
+    @apply font-mono text-3xl font-bold tracking-tight;
+  }
+
+  .metric-label {
+    @apply font-mono text-xs text-brutal-muted uppercase tracking-wider;
+  }
+
+  /* Status indicators */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .status-dot--ok {
+    @apply bg-accent-green;
+    box-shadow: 0 0 6px var(--color-green);
+  }
+
+  .status-dot--warn {
+    @apply bg-accent-orange;
+    box-shadow: 0 0 6px var(--color-orange);
+  }
+
+  .status-dot--error {
+    @apply bg-accent-red;
+    box-shadow: 0 0 6px var(--color-red);
+  }
+
+  .status-dot--info {
+    @apply bg-accent-blue;
+    box-shadow: 0 0 6px var(--color-blue);
+  }
+
+  /* Data table rows */
+  .data-row {
+    @apply font-mono text-sm border-b border-brutal-border py-2.5 px-3;
+    transition: background-color 0.1s ease;
+  }
+
+  .data-row:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+  }
+
+  /* Sidebar nav link */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2 text-sm text-brutal-text rounded-brutal;
+    transition: all 0.15s ease;
+  }
+
+  .nav-link:hover {
+    @apply bg-brutal-surface text-brutal-heading;
+  }
+
+  .nav-link--active {
+    @apply bg-brutal-surface text-accent-green border-l-2 border-accent-green;
+  }
+
+  /* Button variants */
+  .btn-brutal {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 font-mono text-sm
+           border border-brutal-border rounded-brutal transition-all duration-150;
+  }
+
+  .btn-brutal:hover {
+    @apply border-brutal-border-hover bg-brutal-surface;
+  }
+
+  .btn-brutal--primary {
+    @apply bg-accent-green text-brutal-bg border-accent-green font-medium;
+  }
+
+  .btn-brutal--primary:hover {
+    @apply bg-accent-green-dim;
+  }
+
+  .btn-brutal--danger {
+    @apply bg-transparent text-accent-red border-accent-red;
+  }
+
+  .btn-brutal--danger:hover {
+    @apply bg-accent-red text-brutal-bg;
+  }
+
+  /* Tag / Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 font-mono text-2xs rounded-brutal border;
+  }
+
+  .badge--green {
+    @apply text-accent-green border-accent-green-dim bg-accent-green/10;
+  }
+
+  .badge--orange {
+    @apply text-accent-orange border-accent-orange-dim bg-accent-orange/10;
+  }
+
+  .badge--red {
+    @apply text-accent-red border-accent-red-dim bg-accent-red/10;
+  }
+
+  .badge--blue {
+    @apply text-accent-blue border-accent-blue-dim bg-accent-blue/10;
+  }
+}
+
+/* ── Utility Layer ────────────────────────────────────────────────────── */
+@layer utilities {
+  .text-gradient-green {
+    background: linear-gradient(135deg, var(--color-green), var(--color-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow-green {
+    border-color: var(--color-green);
+    box-shadow: 0 0 12px rgba(93, 202, 165, 0.2);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* ── Recharts Overrides ───────────────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--color-border);
+  stroke-opacity: 0.5;
+}
+
+.recharts-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-muted);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* Recharts tooltip custom styling */
+.recharts-default-tooltip {
+  background-color: var(--color-card) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 2px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+}
