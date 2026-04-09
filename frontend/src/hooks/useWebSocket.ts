@@ -1,5 +1,5 @@
 // =============================================================================
-// Evidently Extended - WebSocket Hook for Real-Time Data Streaming
+// Observo - WebSocket Hook for Real-Time Data Streaming
 // =============================================================================
 
 "use client";

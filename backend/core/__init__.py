@@ -1,4 +1,4 @@
-"""Core monitoring engine for Evidently Extended.
+"""Core monitoring engine for Observo.
 
 This package provides drift detection, LLM evaluation, real-time streaming
 statistics, alerting, and high-performance computation utilities.

@@ -1,4 +1,4 @@
-# Contributing to Evidently Extended
+# Contributing to Observo
 
 Thank you for your interest in contributing! This guide will help you get started.
 
@@ -15,8 +15,8 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/evidently-extended.git
-cd evidently-extended
+git clone https://github.com/Teja-m9/observo.git
+cd observo
 
 # Start infrastructure services
 docker compose up postgres redis -d
@@ -37,7 +37,7 @@ npm run dev
 ## Project Structure
 
 ```
-evidently-extended/
+observo/
 ├── backend/           # FastAPI backend
 │   ├── api/           # API routes and middleware
 │   ├── core/          # Core monitoring engine

@@ -30,7 +30,7 @@ async def _generate_report_payload(
 ) -> dict:
     """Build the report payload based on report type.
 
-    In a production system this would call Evidently AI core analysis.
+    In a production system this would call the Observo core analysis engine.
     Here we aggregate existing results from the database.
     """
     project_id = report.project_id

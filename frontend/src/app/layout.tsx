@@ -159,7 +159,7 @@ function Sidebar({
             <div className="flex items-center gap-2 overflow-hidden">
               <Terminal size={20} className="text-accent-green shrink-0" />
               <span className="font-mono text-sm text-brutal-heading font-semibold truncate">
-                evidently<span className="text-accent-green">_ext</span>
+                observo<span className="text-accent-green">_</span>
               </span>
             </div>
           )}
@@ -229,7 +229,7 @@ function Sidebar({
         {!collapsed && (
           <div className="px-4 py-3 border-t border-brutal-border">
             <p className="font-mono text-2xs text-brutal-muted">
-              Evidently Extended v1.0.0
+              Observo v1.0.0
             </p>
             <p className="font-mono text-2xs text-brutal-muted mt-0.5">
               ML &amp; LLM Monitoring
@@ -366,9 +366,9 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="description"
-          content="Evidently Extended - ML & LLM Monitoring Platform. Real-time drift detection, LLM evaluation, and model performance monitoring."
+          content="Observo - ML & LLM Monitoring Platform. Real-time drift detection, LLM evaluation, and model performance monitoring."
         />
-        <title>Evidently Extended - ML &amp; LLM Monitoring Platform</title>
+        <title>Observo - ML &amp; LLM Monitoring Platform</title>
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className="bg-brutal-bg text-brutal-text antialiased">

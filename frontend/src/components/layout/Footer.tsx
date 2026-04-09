@@ -16,8 +16,8 @@ export default function Footer({
   version = "0.5.1",
   status = "operational",
   links = [
-    { label: "docs", href: "https://docs.evidentlyai.com" },
-    { label: "github", href: "https://github.com/evidentlyai/evidently" },
+    { label: "docs", href: "/docs" },
+    { label: "github", href: "https://github.com/Teja-m9/observo" },
     { label: "api", href: "/api/docs" },
   ],
 }: FooterProps) {
@@ -29,7 +29,7 @@ export default function Footer({
         {/* Version */}
         <div className="flex items-center gap-3 font-mono text-xs text-neutral-600">
           <span>
-            evidently<span className="text-green-400">_</span> v{version}
+            observo<span className="text-green-400">_</span> v{version}
           </span>
           <span className="text-neutral-800">|</span>
           <span className={statusInfo.color}>

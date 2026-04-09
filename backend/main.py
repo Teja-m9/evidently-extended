@@ -61,7 +61,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="Extended Evidently AI platform with drift detection, LLM monitoring, alerting, and plugin support.",
+        description="Observo - ML & LLM monitoring platform with drift detection, LLM evaluation, alerting, and plugin support.",
         docs_url="/docs",
         redoc_url="/redoc",
         lifespan=lifespan,

@@ -20,14 +20,14 @@ class Settings(BaseSettings):
     )
 
     # ── Application ──────────────────────────────────────────────────────
-    app_name: str = "Evidently AI Platform"
+    app_name: str = "Observo"
     app_version: str = "1.0.0"
     debug: bool = False
     environment: str = Field(default="development", pattern="^(development|staging|production)$")
     log_level: str = "INFO"
 
     # ── Database (PostgreSQL + async) ────────────────────────────────────
-    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/evidently"
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/observo"
     database_pool_size: int = 20
     database_max_overflow: int = 10
     database_echo: bool = False
@@ -51,7 +51,7 @@ class Settings(BaseSettings):
     # ── External API Keys ────────────────────────────────────────────────
     openai_api_key: str = ""
     anthropic_api_key: str = ""
-    evidently_cloud_token: str = ""
+    observo_cloud_token: str = ""
 
     # ── WebSocket ────────────────────────────────────────────────────────
     ws_heartbeat_interval: int = 30

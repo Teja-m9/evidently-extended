@@ -1,5 +1,5 @@
 // =============================================================================
-// Evidently Extended - API Client
+// Observo - API Client
 // =============================================================================
 
 import type {
@@ -40,8 +40,8 @@ const API_PREFIX = "/api/v1";
 
 // ── Token Storage ────────────────────────────────────────────────────────────
 
-const TOKEN_KEY = "evidently_access_token";
-const REFRESH_TOKEN_KEY = "evidently_refresh_token";
+const TOKEN_KEY = "observo_access_token";
+const REFRESH_TOKEN_KEY = "observo_refresh_token";
 
 function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;

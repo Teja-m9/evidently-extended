@@ -1,5 +1,5 @@
 // =============================================================================
-// Evidently Extended - React Query Hooks for Data Fetching
+// Observo - React Query Hooks for Data Fetching
 // =============================================================================
 
 "use client";

@@ -82,16 +82,16 @@ const stats = [
 ];
 
 const quickStart = `# Install the package
-pip install evidently-extended
+pip install observo
 
 # Initialize a new project
-ev init my-ml-project
+observo init my-ml-project
 
 # Start monitoring
-ev monitor --config config.yaml --live
+observo monitor --config config.yaml --live
 
 # Open the dashboard
-ev dashboard --port 3000`;
+observo dashboard --port 3000`;
 
 export default function LandingPage() {
   return (
@@ -102,7 +102,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-2 font-mono text-sm">
             <span className="text-green-400">$</span>
             <span className="font-bold tracking-tight" style={{ fontFamily: "Space Grotesk, sans-serif" }}>
-              evidently_extended
+              observo
             </span>
           </div>
           <div className="hidden md:flex items-center gap-8 font-mono text-sm text-neutral-400">
@@ -130,24 +130,17 @@ export default function LandingPage() {
               ~/home $ cat README.md
             </div>
             <h1
-              className="text-6xl md:text-8xl font-black tracking-tighter leading-none mb-2"
-              style={{ fontFamily: "Space Grotesk, sans-serif" }}
-            >
-              evidently
-              <span className="text-green-400">_</span>
-            </h1>
-            <h1
               className="text-6xl md:text-8xl font-black tracking-tighter leading-none mb-8"
               style={{ fontFamily: "Space Grotesk, sans-serif" }}
             >
-              extended
+              Observo<span className="text-green-400">_</span>
             </h1>
             <p className="text-xl md:text-2xl text-neutral-400 font-mono mb-4 max-w-2xl">
-              ML &amp; LLM Monitoring. <span className="text-green-400">Extended.</span>
+              ML &amp; LLM Monitoring. <span className="text-green-400">Simplified.</span>
             </p>
             <p className="text-base text-neutral-500 font-mono mb-12 max-w-2xl leading-relaxed">
               Open-source platform for drift detection, LLM evaluation, and real-time model monitoring.
-              Built on Evidently AI. Designed for production.
+              Built for production. Open source.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
@@ -180,7 +173,7 @@ export default function LandingPage() {
               <span className="ml-2 text-xs font-mono text-neutral-500">terminal</span>
             </div>
             <div className="p-6 font-mono text-sm leading-relaxed">
-              <div className="text-neutral-500">$ ev monitor --status</div>
+              <div className="text-neutral-500">$ observo monitor --status</div>
               <div className="mt-2 text-green-400">{">"} Models tracked: 12</div>
               <div className="text-green-400">{">"} Active drift alerts: 3</div>
               <div className="text-green-400">{">"} LLM evaluations today: 1,847</div>
@@ -334,9 +327,9 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
             <div>
-              <div className="font-mono text-sm text-green-400 mb-4">$ evidently_extended</div>
+              <div className="font-mono text-sm text-green-400 mb-4">$ observo</div>
               <p className="font-mono text-xs text-neutral-500 leading-relaxed">
-                Open-source ML &amp; LLM monitoring platform. Built on Evidently AI.
+                Open-source ML &amp; LLM monitoring platform.
               </p>
             </div>
             <div>
@@ -369,10 +362,10 @@ export default function LandingPage() {
           </div>
           <div className="mt-16 pt-8 border-t border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="font-mono text-xs text-neutral-600">
-              &copy; 2026 evidently_extended. MIT License.
+              &copy; 2026 observo. MIT License.
             </div>
             <div className="font-mono text-xs text-neutral-600">
-              Built with Next.js, FastAPI, and Evidently AI
+              Built with Next.js, FastAPI, and open-source tools
             </div>
           </div>
         </div>

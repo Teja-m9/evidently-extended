@@ -1,8 +1,8 @@
 {
-  "name": "evidently-extended-frontend",
+  "name": "observo-frontend",
   "version": "1.0.0",
   "private": true,
-  "description": "Evidently Extended - ML & LLM Monitoring Platform Frontend",
+  "description": "Observo - ML & LLM Monitoring Platform Frontend",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -91,12 +91,12 @@ export default function Sidebar({
       <div className="flex h-14 items-center justify-between border-b border-neutral-800 px-4">
         {!collapsed && (
           <span className="font-grotesk text-lg font-bold tracking-tight text-[#e5e5e5]">
-            evidently<span className="text-green-400">_</span>
+            observo<span className="text-green-400">_</span>
           </span>
         )}
         {collapsed && (
           <span className="font-grotesk text-lg font-bold text-green-400">
-            e<span className="text-green-400">_</span>
+            o<span className="text-green-400">_</span>
           </span>
         )}
         <button
@@ -166,7 +166,7 @@ export default function Sidebar({
           <div className="font-mono text-xs">
             <div className="flex items-center gap-1 text-neutral-600">
               <span className="text-green-400">$</span>
-              <span className="text-neutral-500">evidently</span>
+              <span className="text-neutral-500">observo</span>
               <span className="text-neutral-700">--monitor</span>
             </div>
             <div className="mt-1 flex items-center gap-1">

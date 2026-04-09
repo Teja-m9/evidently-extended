@@ -10,7 +10,7 @@
 │                    FastAPI Backend                           │
 │   REST + WebSocket APIs · Auth · Jobs · Plugin registry     │
 ├─────────────────────────────────────────────────────────────┤
-│              Core Engine (Evidently base + extensions)       │
+│              Core Engine (Observo)       │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐ │
 │  │  Drift   │  │ LLM/GenAI│  │ Real-time│  │Performance │ │
 │  │Detection │  │ Monitor  │  │  Engine  │  │  & Scale   │ │

@@ -1,4 +1,4 @@
-"""SQLAlchemy async ORM models for the Evidently AI platform."""
+"""SQLAlchemy async ORM models for the Observo platform."""
 
 from __future__ import annotations
 

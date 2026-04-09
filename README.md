@@ -1,8 +1,8 @@
-# evidently_extended
+# Observo
 
-**ML & LLM Monitoring Platform. Extended.**
+**ML & LLM Monitoring Platform.**
 
-An open-source, production-ready monitoring platform for machine learning models and LLM systems. Built on top of [Evidently AI](https://github.com/evidentlyai/evidently) concepts with a modern React dashboard, FastAPI backend, and extended capabilities for real-time monitoring, LLM evaluation, and enterprise-scale deployments.
+An open-source, production-ready monitoring platform for machine learning models and LLM systems. Built with a modern React dashboard, FastAPI backend, and comprehensive capabilities for real-time monitoring, LLM evaluation, and enterprise-scale deployments.
 
 ---
 
@@ -56,8 +56,8 @@ See [docs/architecture.md](docs/architecture.md) for the full system design.
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/evidently-extended.git
-cd evidently-extended
+git clone https://github.com/Teja-m9/observo.git
+cd observo
 
 # Copy environment configuration
 cp .env.example .env
@@ -198,5 +198,5 @@ This project is licensed under the [Apache License 2.0](LICENSE).
 
 ## Acknowledgments
 
-- [Evidently AI](https://github.com/evidentlyai/evidently) — the foundational ML monitoring library
+- Inspired by [Evidently AI](https://github.com/evidentlyai/evidently) concepts
 - Built with FastAPI, Next.js, and the open-source ecosystem
