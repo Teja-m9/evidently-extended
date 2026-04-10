@@ -8,8 +8,9 @@ import clsx from "clsx";
 import {
   LayoutDashboard, FolderKanban, Activity, Bell, FileText, Brain,
   Database, Settings, ChevronLeft, ChevronRight, Terminal, Wifi,
-  Search, User, LogOut, Menu, X, UserCircle,
+  Search, User, LogOut, Menu, X, UserCircle, Home,
 } from "lucide-react";
+import { AuthProvider, useAuth } from "@/context/AuthContext";
 
 import "./globals.css";
 
@@ -104,6 +105,7 @@ function AppSidebar({ collapsed, onToggle, currentPath, mobileOpen, onMobileClos
 }
 
 function AppNavbar({ onMobileMenuToggle, currentPath }: { onMobileMenuToggle: () => void; currentPath: string }) {
+  const { user, logout } = useAuth();
   const [searchFocused, setSearchFocused] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -144,15 +146,23 @@ function AppNavbar({ onMobileMenuToggle, currentPath }: { onMobileMenuToggle: ()
             <Bell size={16} /><span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-red-400 rounded-full border-2 border-[#0a0a0a]" />
           </Link>
 
+          {/* Back to Home */}
+          <Link href="/" className="flex items-center justify-center w-8 h-8 text-neutral-500 hover:text-green-400 transition-colors" title="Back to home">
+            <Home size={16} />
+          </Link>
+
           <div ref={menuRef} className="relative">
             <button onClick={() => setUserMenuOpen(!userMenuOpen)} className="flex items-center gap-2 text-neutral-500 hover:text-[#e5e5e5] transition-colors">
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-blue-400 text-black text-xs font-bold">ST</div>
+              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-blue-400 text-black text-xs font-bold">
+                {user?.avatar || "U"}
+              </div>
             </button>
             {userMenuOpen && (
               <div className="absolute right-0 top-12 w-56 bg-neutral-900 border border-neutral-800 rounded-lg shadow-xl z-50 overflow-hidden">
                 <div className="px-4 py-3 border-b border-neutral-800">
-                  <div className="font-mono text-sm text-[#e5e5e5] font-bold">Siva Rama Teja</div>
-                  <div className="font-mono text-[10px] text-neutral-500">teja@observo.dev</div>
+                  <div className="font-mono text-sm text-[#e5e5e5] font-bold">{user?.name || "User"}</div>
+                  <div className="font-mono text-[10px] text-neutral-500">{user?.email || ""}</div>
+                  {user?.provider === "google" && <span className="inline-block mt-1 px-1.5 py-0.5 font-mono text-[9px] bg-blue-400/10 text-blue-400 rounded">Google</span>}
                 </div>
                 <div className="py-1">
                   <Link href="/profile" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-3 px-4 py-2.5 font-mono text-xs text-neutral-400 hover:bg-neutral-800 hover:text-[#e5e5e5] transition-colors">
@@ -161,7 +171,7 @@ function AppNavbar({ onMobileMenuToggle, currentPath }: { onMobileMenuToggle: ()
                   <Link href="/settings" onClick={() => setUserMenuOpen(false)} className="flex items-center gap-3 px-4 py-2.5 font-mono text-xs text-neutral-400 hover:bg-neutral-800 hover:text-[#e5e5e5] transition-colors">
                     <Settings size={14} /><span>Settings</span>
                   </Link>
-                  <button className="flex items-center gap-3 px-4 py-2.5 font-mono text-xs text-red-400 hover:bg-neutral-800 transition-colors w-full">
+                  <button onClick={() => { setUserMenuOpen(false); logout(); }} className="flex items-center gap-3 px-4 py-2.5 font-mono text-xs text-red-400 hover:bg-neutral-800 transition-colors w-full">
                     <LogOut size={14} /><span>Sign Out</span>
                   </button>
                 </div>
@@ -180,7 +190,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isLandingPage = pathname === "/";
+  const isPublicPage = pathname === "/" || pathname === "/login" || pathname === "/signup";
 
   return (
     <html lang="en" className="dark">
@@ -193,19 +203,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-[#0a0a0a] text-[#e5e5e5] antialiased">
         <QueryClientProvider client={queryClient}>
-          {isLandingPage ? (
-            <>{children}</>
-          ) : (
-            <div className="flex h-screen overflow-hidden">
-              <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} currentPath={pathname} mobileOpen={mobileMenuOpen} onMobileClose={() => setMobileMenuOpen(false)} />
-              <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
-                <AppNavbar onMobileMenuToggle={() => setMobileMenuOpen(!mobileMenuOpen)} currentPath={pathname} />
-                <main className="flex-1 overflow-y-auto">
-                  <div className="max-w-[1600px] mx-auto px-4 lg:px-8 py-6 lg:py-8">{children}</div>
-                </main>
+          <AuthProvider>
+            {isPublicPage ? (
+              <>{children}</>
+            ) : (
+              <div className="flex h-screen overflow-hidden">
+                <AppSidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} currentPath={pathname} mobileOpen={mobileMenuOpen} onMobileClose={() => setMobileMenuOpen(false)} />
+                <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+                  <AppNavbar onMobileMenuToggle={() => setMobileMenuOpen(!mobileMenuOpen)} currentPath={pathname} />
+                  <main className="flex-1 overflow-y-auto">
+                    <div className="max-w-[1600px] mx-auto px-4 lg:px-8 py-6 lg:py-8">{children}</div>
+                  </main>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </AuthProvider>
         </QueryClientProvider>
       </body>
     </html>

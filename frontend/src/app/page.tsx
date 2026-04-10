@@ -109,10 +109,9 @@ export default function LandingPage() {
             <Link href="/dashboard" className="hover:text-green-400 transition-colors">dashboard</Link>
             <Link href="/drift" className="hover:text-green-400 transition-colors">drift</Link>
             <Link href="/llm" className="hover:text-green-400 transition-colors">llm</Link>
-            <Link href="/alerts" className="hover:text-green-400 transition-colors">alerts</Link>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
-              github
-            </a>
+            <a href="https://github.com/Teja-m9/observo" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">github</a>
+            <Link href="/login" className="hover:text-green-400 transition-colors">login</Link>
+            <Link href="/signup" className="px-4 py-1.5 bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">sign up</Link>
           </div>
         </div>
       </nav>
@@ -144,14 +143,20 @@ export default function LandingPage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link
-                href="/dashboard"
+                href="/signup"
                 className="inline-flex items-center gap-2 bg-green-400 text-black px-8 py-3 font-mono font-bold text-sm hover:bg-green-300 transition-colors"
               >
-                <span>Get Started</span>
+                <span>Get Started Free</span>
                 <span aria-hidden="true">&rarr;</span>
               </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-2 border border-neutral-700 px-8 py-3 font-mono text-sm hover:border-green-400 hover:text-green-400 transition-colors"
+              >
+                <span>Sign In</span>
+              </Link>
               <a
-                href="https://github.com"
+                href="https://github.com/Teja-m9/observo"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-neutral-700 px-8 py-3 font-mono text-sm hover:border-neutral-500 transition-colors"
