@@ -344,19 +344,19 @@ export default function LandingPage() {
             <div>
               <div className="font-mono text-xs text-neutral-500 mb-4 uppercase tracking-wider">Resources</div>
               <div className="space-y-2">
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Documentation</a>
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">API Reference</a>
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Examples</a>
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Changelog</a>
+                <Link href="/datasets" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Documentation</Link>
+                <Link href="/settings" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">API Reference</Link>
+                <Link href="/reports" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Examples</Link>
+                <Link href="/projects" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Changelog</Link>
               </div>
             </div>
             <div>
               <div className="font-mono text-xs text-neutral-500 mb-4 uppercase tracking-wider">Community</div>
               <div className="space-y-2">
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">GitHub</a>
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Discord</a>
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Twitter</a>
-                <a href="#" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Blog</a>
+                <a href="https://github.com/Teja-m9/observo" target="_blank" rel="noopener noreferrer" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">GitHub</a>
+                <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Discord</a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Twitter</a>
+                <Link href="/reports" className="block font-mono text-sm text-neutral-400 hover:text-green-400 transition-colors">Blog</Link>
               </div>
             </div>
           </div>

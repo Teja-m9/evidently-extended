@@ -153,10 +153,29 @@ function formatTime(iso: string) {
 }
 
 export default function ReportsPage() {
+  const [reports, setReports] = useState(mockReports);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [reportName, setReportName] = useState("");
+  const [reportType, setReportType] = useState<ReportItem["type"]>("drift");
+  const [reportProject, setReportProject] = useState("all");
+  const [reportFormat, setReportFormat] = useState("html");
 
-  const completedCount = mockReports.filter((r) => r.status === "completed").length;
-  const runningCount = mockReports.filter((r) => r.status === "running").length;
+  const handleGenerate = () => {
+    if (!reportName.trim()) return;
+    const nr: ReportItem = {
+      id: `rpt-${Date.now()}`, name: reportName, type: reportType,
+      createdAt: new Date().toISOString(), status: "running", project: reportProject,
+      metrics: { total: 0, passed: 0, warnings: 0, failed: 0 }, duration: "~1m", size: "~1 MB",
+    };
+    setReports((prev) => [nr, ...prev]);
+    setReportName(""); setShowCreateModal(false);
+    setTimeout(() => {
+      setReports((prev) => prev.map((r) => r.id === nr.id ? { ...r, status: "completed" as const, metrics: { total: 20, passed: 17, warnings: 2, failed: 1 }, duration: "1m 12s", size: "3.4 MB" } : r));
+    }, 4000);
+  };
+
+  const completedCount = reports.filter((r) => r.status === "completed").length;
+  const runningCount = reports.filter((r) => r.status === "running").length;
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
@@ -198,7 +217,7 @@ export default function ReportsPage() {
             </div>
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-neutral-600" />
-              <span className="text-neutral-400">{mockReports.length} total</span>
+              <span className="text-neutral-400">{reports.length} total</span>
             </div>
           </div>
 
@@ -217,7 +236,7 @@ export default function ReportsPage() {
                     Report Name
                   </label>
                   <input
-                    type="text"
+                    type="text" value={reportName} onChange={(e) => setReportName(e.target.value)}
                     placeholder="e.g., Weekly Drift Report"
                     className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none"
                   />
@@ -226,7 +245,7 @@ export default function ReportsPage() {
                   <label className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
                     Type
                   </label>
-                  <select className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none">
+                  <select value={reportType} onChange={(e) => setReportType(e.target.value as ReportItem["type"])} className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none">
                     <option value="drift">Drift Analysis</option>
                     <option value="llm">LLM Evaluation</option>
                     <option value="performance">Performance</option>
@@ -238,7 +257,7 @@ export default function ReportsPage() {
                   <label className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
                     Project
                   </label>
-                  <select className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none">
+                  <select value={reportProject} onChange={(e) => setReportProject(e.target.value)} className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none">
                     <option value="all">All Projects</option>
                     <option value="churn-prediction">churn-prediction</option>
                     <option value="fraud-detection">fraud-detection</option>
@@ -251,7 +270,7 @@ export default function ReportsPage() {
                   <label className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
                     Format
                   </label>
-                  <select className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none">
+                  <select value={reportFormat} onChange={(e) => setReportFormat(e.target.value)} className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none">
                     <option value="html">HTML</option>
                     <option value="json">JSON</option>
                     <option value="pdf">PDF</option>
@@ -259,7 +278,7 @@ export default function ReportsPage() {
                 </div>
               </div>
               <div className="flex gap-3">
-                <button className="px-4 py-2 font-mono text-xs bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">
+                <button onClick={handleGenerate} className="px-4 py-2 font-mono text-xs bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">
                   Generate Report
                 </button>
                 <button
@@ -274,7 +293,7 @@ export default function ReportsPage() {
 
           {/* Reports Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-            {mockReports.map((report) => {
+            {reports.map((report) => {
               const status = statusConfig[report.status];
               const totalChecks = report.metrics.total;
               const passRate = totalChecks > 0 ? ((report.metrics.passed / totalChecks) * 100).toFixed(0) : "--";

@@ -147,16 +147,33 @@ function timeAgo(iso: string): string {
 }
 
 export default function ProjectsPage() {
+  const [projects, setProjects] = useState(mockProjects);
   const [showCreate, setShowCreate] = useState(false);
   const [filterStatus, setFilterStatus] = useState<"all" | "active" | "paused" | "archived">("all");
+  const [projName, setProjName] = useState("");
+  const [projOwner, setProjOwner] = useState("");
+  const [projDesc, setProjDesc] = useState("");
+  const [projTags, setProjTags] = useState("");
 
-  const filtered = mockProjects.filter((p) => {
+  const handleCreateProject = () => {
+    if (!projName.trim()) return;
+    const np: ProjectItem = {
+      id: `proj-${Date.now()}`, name: projName.trim(), description: projDesc, models: 0, features: 0,
+      lastActivity: new Date().toISOString(), status: "active", driftStatus: "healthy", owner: projOwner || "you",
+      tags: projTags.split(",").map((t) => t.trim()).filter(Boolean),
+      metrics: { predictionsToday: 0, avgLatency: "--", driftScore: 0 },
+    };
+    setProjects((prev) => [np, ...prev]);
+    setProjName(""); setProjOwner(""); setProjDesc(""); setProjTags(""); setShowCreate(false);
+  };
+
+  const filtered = projects.filter((p) => {
     if (filterStatus === "all") return true;
     return p.status === filterStatus;
   });
 
-  const activeCount = mockProjects.filter((p) => p.status === "active").length;
-  const totalModels = mockProjects.reduce((sum, p) => sum + p.models, 0);
+  const activeCount = projects.filter((p) => p.status === "active").length;
+  const totalModels = projects.reduce((sum, p) => sum + p.models, 0);
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
@@ -230,7 +247,7 @@ export default function ProjectsPage() {
                     Project Name
                   </label>
                   <input
-                    type="text"
+                    type="text" value={projName} onChange={(e) => setProjName(e.target.value)}
                     placeholder="e.g., my-ml-project"
                     className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none"
                   />
@@ -240,7 +257,7 @@ export default function ProjectsPage() {
                     Owner
                   </label>
                   <input
-                    type="text"
+                    type="text" value={projOwner} onChange={(e) => setProjOwner(e.target.value)}
                     placeholder="e.g., ml-team"
                     className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none"
                   />
@@ -250,6 +267,7 @@ export default function ProjectsPage() {
                     Description
                   </label>
                   <textarea
+                    value={projDesc} onChange={(e) => setProjDesc(e.target.value)}
                     placeholder="Describe what this project monitors..."
                     rows={3}
                     className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none resize-none"
@@ -260,14 +278,14 @@ export default function ProjectsPage() {
                     Tags (comma-separated)
                   </label>
                   <input
-                    type="text"
+                    type="text" value={projTags} onChange={(e) => setProjTags(e.target.value)}
                     placeholder="e.g., production, classification"
                     className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-sm text-[#e5e5e5] focus:border-green-400 focus:outline-none"
                   />
                 </div>
               </div>
               <div className="flex gap-3">
-                <button className="px-4 py-2 font-mono text-xs bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">
+                <button onClick={handleCreateProject} className="px-4 py-2 font-mono text-xs bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">
                   Create Project
                 </button>
                 <button

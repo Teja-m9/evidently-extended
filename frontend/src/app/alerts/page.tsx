@@ -212,14 +212,31 @@ function formatTimestamp(iso: string) {
 }
 
 export default function AlertsPage() {
+  const [alerts, setAlerts] = useState(mockAlerts);
+  const [rules, setRules] = useState(alertRules);
   const [filterSeverity, setFilterSeverity] = useState<SeverityKey | "all">("all");
   const [filterStatus, setFilterStatus] = useState<StatusKey | "all">("all");
+  const [showNewRule, setShowNewRule] = useState(false);
+  const [newRuleName, setNewRuleName] = useState("");
+  const [newRuleCondition, setNewRuleCondition] = useState("");
+  const [newRuleThreshold, setNewRuleThreshold] = useState("");
+  const [newRuleSeverity, setNewRuleSeverity] = useState<SeverityKey>("warning");
+  const [newRuleProject, setNewRuleProject] = useState("all");
 
-  const criticalCount = mockAlerts.filter((a) => a.severity === "critical").length;
-  const warningCount = mockAlerts.filter((a) => a.severity === "warning").length;
-  const infoCount = mockAlerts.filter((a) => a.severity === "info").length;
+  const criticalCount = alerts.filter((a) => a.severity === "critical").length;
+  const warningCount = alerts.filter((a) => a.severity === "warning").length;
+  const infoCount = alerts.filter((a) => a.severity === "info").length;
 
-  const filtered = mockAlerts.filter((a) => {
+  const handleAck = (id: string) => setAlerts((prev) => prev.map((a) => a.id === id ? { ...a, status: "acknowledged" as const } : a));
+  const handleResolve = (id: string) => setAlerts((prev) => prev.map((a) => a.id === id ? { ...a, status: "resolved" as const } : a));
+  const handleAddRule = () => {
+    if (!newRuleName.trim()) return;
+    setRules((prev) => [...prev, { id: `rule-${Date.now()}`, name: newRuleName, condition: newRuleCondition, threshold: newRuleThreshold, severity: newRuleSeverity, enabled: true, project: newRuleProject }]);
+    setNewRuleName(""); setNewRuleCondition(""); setNewRuleThreshold(""); setShowNewRule(false);
+  };
+  const handleToggleRule = (id: string) => setRules((prev) => prev.map((r) => r.id === id ? { ...r, enabled: !r.enabled } : r));
+
+  const filtered = alerts.filter((a) => {
     if (filterSeverity !== "all" && a.severity !== filterSeverity) return false;
     if (filterStatus !== "all" && a.status !== filterStatus) return false;
     return true;
@@ -359,10 +376,10 @@ export default function AlertsPage() {
                     </div>
                     {alert.status === "open" && (
                       <div className="flex gap-2 shrink-0">
-                        <button className="px-3 py-1 font-mono text-[10px] border border-neutral-700 rounded text-neutral-400 hover:border-orange-400 hover:text-orange-400 transition-colors">
+                        <button onClick={() => handleAck(alert.id)} className="px-3 py-1 font-mono text-[10px] border border-neutral-700 rounded text-neutral-400 hover:border-orange-400 hover:text-orange-400 transition-colors">
                           ACK
                         </button>
-                        <button className="px-3 py-1 font-mono text-[10px] border border-neutral-700 rounded text-neutral-400 hover:border-green-400 hover:text-green-400 transition-colors">
+                        <button onClick={() => handleResolve(alert.id)} className="px-3 py-1 font-mono text-[10px] border border-neutral-700 rounded text-neutral-400 hover:border-green-400 hover:text-green-400 transition-colors">
                           RESOLVE
                         </button>
                       </div>
@@ -387,10 +404,29 @@ export default function AlertsPage() {
                   Alert Rules
                 </h2>
               </div>
-              <button className="px-4 py-2 font-mono text-xs bg-green-400/10 border border-green-400/30 rounded text-green-400 hover:bg-green-400/20 transition-colors">
+              <button onClick={() => setShowNewRule(!showNewRule)} className="px-4 py-2 font-mono text-xs bg-green-400/10 border border-green-400/30 rounded text-green-400 hover:bg-green-400/20 transition-colors">
                 + New Rule
               </button>
             </div>
+            {showNewRule && (
+              <div className="p-6 border-b border-neutral-800 bg-neutral-800/20">
+                <div className="grid grid-cols-1 md:grid-cols-5 gap-3 mb-3">
+                  <input value={newRuleName} onChange={(e) => setNewRuleName(e.target.value)} placeholder="Rule name" className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-xs text-[#e5e5e5] focus:border-green-400 focus:outline-none" />
+                  <input value={newRuleCondition} onChange={(e) => setNewRuleCondition(e.target.value)} placeholder="Condition" className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-xs text-[#e5e5e5] focus:border-green-400 focus:outline-none" />
+                  <input value={newRuleThreshold} onChange={(e) => setNewRuleThreshold(e.target.value)} placeholder="Threshold" className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-xs text-[#e5e5e5] focus:border-green-400 focus:outline-none" />
+                  <select value={newRuleSeverity} onChange={(e) => setNewRuleSeverity(e.target.value as SeverityKey)} className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-xs text-[#e5e5e5] focus:border-green-400 focus:outline-none">
+                    <option value="critical">Critical</option><option value="warning">Warning</option><option value="info">Info</option>
+                  </select>
+                  <select value={newRuleProject} onChange={(e) => setNewRuleProject(e.target.value)} className="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 font-mono text-xs text-[#e5e5e5] focus:border-green-400 focus:outline-none">
+                    <option value="all">All</option><option>churn-prediction</option><option>fraud-detection</option><option>support-bot</option>
+                  </select>
+                </div>
+                <div className="flex gap-2">
+                  <button onClick={handleAddRule} className="px-4 py-1.5 font-mono text-xs bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">Add Rule</button>
+                  <button onClick={() => setShowNewRule(false)} className="px-4 py-1.5 font-mono text-xs border border-neutral-700 rounded text-neutral-400 hover:border-neutral-500 transition-colors">Cancel</button>
+                </div>
+              </div>
+            )}
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
@@ -416,7 +452,7 @@ export default function AlertsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {alertRules.map((rule) => {
+                  {rules.map((rule) => {
                     const sev = severityStyles[rule.severity];
                     return (
                       <tr
@@ -441,14 +477,14 @@ export default function AlertsPage() {
                           {rule.project}
                         </td>
                         <td className="px-6 py-4 text-center">
-                          <div className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-mono text-[10px] ${
+                          <button onClick={() => handleToggleRule(rule.id)} className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-mono text-[10px] cursor-pointer hover:opacity-80 transition-opacity ${
                             rule.enabled
                               ? "bg-green-400/10 text-green-400"
                               : "bg-neutral-800 text-neutral-600"
                           }`}>
                             <span className={`w-1.5 h-1.5 rounded-full ${rule.enabled ? "bg-green-400" : "bg-neutral-600"}`} />
                             {rule.enabled ? "ACTIVE" : "DISABLED"}
-                          </div>
+                          </button>
                         </td>
                       </tr>
                     );

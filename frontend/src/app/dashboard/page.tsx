@@ -182,8 +182,10 @@ function formatDate(iso: string) {
 
 export default function DashboardPage() {
   const [liveIndicator] = useState(true);
+  const [timeRange, setTimeRange] = useState("7d");
 
-  const maxScore = Math.max(...driftScores.map((d) => d.score));
+  const filteredScores = timeRange === "7d" ? driftScores.slice(-7) : driftScores;
+  const maxScore = Math.max(...filteredScores.map((d) => d.score));
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
@@ -265,7 +267,8 @@ export default function DashboardPage() {
                 {["7d", "14d", "30d"].map((range) => (
                   <button
                     key={range}
-                    className="px-3 py-1 font-mono text-xs border border-neutral-700 rounded hover:border-neutral-500 transition-colors text-neutral-400 hover:text-[#e5e5e5]"
+                    onClick={() => setTimeRange(range)}
+                    className={`px-3 py-1 font-mono text-xs border rounded transition-colors ${timeRange === range ? "bg-green-400/10 border-green-400 text-green-400" : "border-neutral-700 text-neutral-400 hover:border-neutral-500 hover:text-[#e5e5e5]"}`}
                   >
                     {range}
                   </button>
@@ -274,7 +277,7 @@ export default function DashboardPage() {
             </div>
             {/* Simple bar chart visualization */}
             <div className="flex items-end gap-2 h-48">
-              {driftScores.map((d) => {
+              {filteredScores.map((d) => {
                 const height = (d.score / maxScore) * 100;
                 const color =
                   d.score > 0.4
