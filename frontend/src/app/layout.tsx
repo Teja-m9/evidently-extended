@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import clsx from "clsx";
@@ -104,17 +104,88 @@ function AppSidebar({ collapsed, onToggle, currentPath, mobileOpen, onMobileClos
   );
 }
 
+// Searchable items across the platform
+const searchIndex = [
+  { label: "Dashboard", href: "/dashboard", category: "Pages", icon: "page" },
+  { label: "Projects", href: "/projects", category: "Pages", icon: "page" },
+  { label: "Drift Monitor", href: "/drift", category: "Pages", icon: "page" },
+  { label: "LLM Evaluation", href: "/llm", category: "Pages", icon: "page" },
+  { label: "Alerts", href: "/alerts", category: "Pages", icon: "page" },
+  { label: "Reports", href: "/reports", category: "Pages", icon: "page" },
+  { label: "Datasets", href: "/datasets", category: "Pages", icon: "page" },
+  { label: "Settings", href: "/settings", category: "Pages", icon: "page" },
+  { label: "Profile", href: "/profile", category: "Pages", icon: "page" },
+  { label: "churn-prediction", href: "/projects", category: "Projects", icon: "project" },
+  { label: "fraud-detection", href: "/projects", category: "Projects", icon: "project" },
+  { label: "support-bot", href: "/projects", category: "Projects", icon: "project" },
+  { label: "knowledge-base", href: "/projects", category: "Projects", icon: "project" },
+  { label: "recommendations", href: "/projects", category: "Projects", icon: "project" },
+  { label: "Feature drift: user_age (PSI 0.87)", href: "/alerts", category: "Alerts", icon: "alert" },
+  { label: "Model latency spike", href: "/alerts", category: "Alerts", icon: "alert" },
+  { label: "LLM hallucination rate increasing", href: "/alerts", category: "Alerts", icon: "alert" },
+  { label: "RAG relevance below threshold", href: "/alerts", category: "Alerts", icon: "alert" },
+  { label: "Weekly Drift Report - Churn Model", href: "/reports", category: "Reports", icon: "report" },
+  { label: "LLM Evaluation Summary", href: "/reports", category: "Reports", icon: "report" },
+  { label: "PSI (Population Stability Index)", href: "/drift", category: "Metrics", icon: "metric" },
+  { label: "MMD (Maximum Mean Discrepancy)", href: "/drift", category: "Metrics", icon: "metric" },
+  { label: "CUSUM Change Detection", href: "/drift", category: "Metrics", icon: "metric" },
+  { label: "Wasserstein Distance", href: "/drift", category: "Metrics", icon: "metric" },
+  { label: "Hallucination Score", href: "/llm", category: "Metrics", icon: "metric" },
+  { label: "Prompt Drift", href: "/llm", category: "Metrics", icon: "metric" },
+  { label: "RAG Relevance", href: "/llm", category: "Metrics", icon: "metric" },
+  { label: "churn_reference_q1", href: "/datasets", category: "Datasets", icon: "dataset" },
+  { label: "fraud_transactions_ref", href: "/datasets", category: "Datasets", icon: "dataset" },
+  { label: "support_bot_prompts_v2", href: "/datasets", category: "Datasets", icon: "dataset" },
+];
+
+const categoryColors: Record<string, string> = {
+  Pages: "text-green-400", Projects: "text-blue-400", Alerts: "text-red-400",
+  Reports: "text-orange-400", Metrics: "text-purple-400", Datasets: "text-cyan-400",
+};
+
 function AppNavbar({ onMobileMenuToggle, currentPath }: { onMobileMenuToggle: () => void; currentPath: string }) {
   const { user, logout } = useAuth();
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const searchResults = searchQuery.length > 0
+    ? searchIndex.filter((item) => item.label.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 8)
+    : [];
+
+  const showResults = searchFocused && searchQuery.length > 0;
 
   useEffect(() => {
-    const handler = (e: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(e.target as Node)) setUserMenuOpen(false); };
+    const handler = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setUserMenuOpen(false);
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) setSearchFocused(false);
+    };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, []);
+
+  // Keyboard shortcut: "/" to focus search
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+      if (e.key === "Escape") { setSearchFocused(false); inputRef.current?.blur(); }
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, []);
+
+  const handleSearchSelect = (href: string) => {
+    setSearchQuery("");
+    setSearchFocused(false);
+    router.push(href);
+  };
 
   const pathLabel = currentPath === "/" ? "home" : currentPath.split("/").filter(Boolean)[0] || "dashboard";
 
@@ -132,12 +203,36 @@ function AppNavbar({ onMobileMenuToggle, currentPath }: { onMobileMenuToggle: ()
           </div>
         </div>
 
-        <div className="hidden md:flex items-center flex-1 max-w-md mx-8">
+        <div ref={searchRef} className="hidden md:flex items-center flex-1 max-w-md mx-8 relative">
           <div className={clsx("flex items-center w-full gap-2 px-3 py-1.5 rounded border transition-colors", searchFocused ? "border-green-400 bg-neutral-900" : "border-neutral-800 bg-[#0a0a0a]")}>
             <Search size={14} className="text-neutral-500 shrink-0" />
-            <input type="text" placeholder="Search projects, metrics, alerts..." className="flex-1 bg-transparent font-mono text-sm text-[#e5e5e5] placeholder:text-neutral-600 outline-none" onFocus={() => setSearchFocused(true)} onBlur={() => setSearchFocused(false)} />
+            <input ref={inputRef} type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects, metrics, alerts..." className="flex-1 bg-transparent font-mono text-sm text-[#e5e5e5] placeholder:text-neutral-600 outline-none"
+              onFocus={() => setSearchFocused(true)} />
             <kbd className="hidden lg:inline-flex px-1.5 py-0.5 font-mono text-[10px] text-neutral-600 border border-neutral-700 rounded">/</kbd>
           </div>
+          {/* Search Results Dropdown */}
+          {showResults && (
+            <div className="absolute top-full left-0 right-0 mt-1 bg-neutral-900 border border-neutral-800 rounded-lg shadow-xl z-50 overflow-hidden max-h-80 overflow-y-auto">
+              {searchResults.length === 0 ? (
+                <div className="px-4 py-6 text-center font-mono text-xs text-neutral-600">No results for &quot;{searchQuery}&quot;</div>
+              ) : (
+                <>
+                  {searchResults.map((item, i) => (
+                    <button key={`${item.href}-${i}`} onClick={() => handleSearchSelect(item.href)}
+                      className="flex items-center gap-3 w-full px-4 py-2.5 hover:bg-neutral-800 transition-colors text-left">
+                      <span className={`font-mono text-[10px] font-bold uppercase w-16 shrink-0 ${categoryColors[item.category] || "text-neutral-500"}`}>{item.category}</span>
+                      <span className="font-mono text-sm text-[#e5e5e5] truncate flex-1">{item.label}</span>
+                      <span className="font-mono text-[10px] text-neutral-600">{item.href}</span>
+                    </button>
+                  ))}
+                  <div className="px-4 py-2 border-t border-neutral-800 font-mono text-[10px] text-neutral-600">
+                    {searchResults.length} result{searchResults.length !== 1 ? "s" : ""} &middot; Press ESC to close
+                  </div>
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-4">
