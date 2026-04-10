@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/layout/Sidebar";
-import Navbar from "@/components/layout/Navbar";
 
 type Tab = "general" | "notifications" | "apikeys" | "integrations" | "appearance";
 
@@ -88,11 +86,7 @@ export default function SettingsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
-      <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
+    <div>
           <div className="mb-8">
             <div className="font-mono text-sm text-neutral-500 mb-2">~/settings $ config --edit<span className="animate-pulse text-green-400">_</span></div>
             <h1 className="text-3xl md:text-4xl font-black tracking-tighter" style={{ fontFamily: "Space Grotesk, sans-serif" }}>Settings</h1>
@@ -234,8 +228,6 @@ export default function SettingsPage() {
               <button onClick={() => showToast("Appearance saved!")} className="px-5 py-2.5 font-mono text-sm bg-green-400 text-black font-bold rounded hover:bg-green-300 transition-colors">Save Changes</button>
             </div>
           )}
-        </main>
-      </div>
       {toast && <Toast message={toast} />}
     </div>
   );

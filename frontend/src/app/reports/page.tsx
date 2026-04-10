@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/layout/Sidebar";
-import Navbar from "@/components/layout/Navbar";
 
 // --- Mock Data ---
 
@@ -178,11 +176,7 @@ export default function ReportsPage() {
   const runningCount = reports.filter((r) => r.status === "running").length;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
-      <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
+    <div>
           {/* Header */}
           <div className="mb-8 flex items-start justify-between">
             <div>
@@ -385,8 +379,6 @@ export default function ReportsPage() {
               );
             })}
           </div>
-        </main>
-      </div>
     </div>
   );
 }

@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/layout/Sidebar";
-import Navbar from "@/components/layout/Navbar";
 
 // --- Mock Data ---
 
@@ -163,11 +161,7 @@ export default function LLMPage() {
   const [selectedEval, setSelectedEval] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
-      <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
+    <div>
           {/* Header */}
           <div className="mb-8">
             <div className="font-mono text-sm text-neutral-500 mb-2">
@@ -423,8 +417,6 @@ export default function LLMPage() {
               );
             })}
           </div>
-        </main>
-      </div>
     </div>
   );
 }

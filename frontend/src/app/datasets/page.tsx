@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/layout/Sidebar";
-import Navbar from "@/components/layout/Navbar";
 
 interface SchemaCol { name: string; dtype: string }
 interface DatasetItem {
@@ -91,11 +89,7 @@ export default function DatasetsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
-      <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
+    <div>
           <div className="mb-8 flex items-start justify-between">
             <div>
               <div className="font-mono text-sm text-neutral-500 mb-2">~/datasets $ ls --all<span className="animate-pulse text-green-400">_</span></div>
@@ -200,8 +194,6 @@ export default function DatasetsPage() {
             })}
           </div>
           {filtered.length === 0 && <div className="text-center py-16 font-mono text-sm text-neutral-600">No datasets match your filters</div>}
-        </main>
-      </div>
     </div>
   );
 }

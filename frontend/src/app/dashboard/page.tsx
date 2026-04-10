@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/layout/Sidebar";
-import Navbar from "@/components/layout/Navbar";
 import MetricCard from "@/components/dashboard/MetricCard";
 import DriftChart from "@/components/dashboard/DriftChart";
 import AlertsFeed from "@/components/dashboard/AlertsFeed";
@@ -188,11 +186,7 @@ export default function DashboardPage() {
   const maxScore = Math.max(...filteredScores.map((d) => d.score));
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-[#e5e5e5]">
-      <Navbar />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 p-6 lg:p-8 overflow-auto">
+    <div>
           {/* Header */}
           <div className="mb-8">
             <div className="font-mono text-sm text-neutral-500 mb-2">
@@ -421,8 +415,6 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
-        </main>
-      </div>
     </div>
   );
 }
